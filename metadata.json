@@ -1,0 +1,6 @@
+{
+  "name": "Sunny Drive",
+  "description": "A cheerful, bouncy car adventure game for kids with cute vehicles, rolling hills, fun horns, and stars to collect.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

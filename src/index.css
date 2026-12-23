@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Acute-angled (მახვილი < 90°) motorsport HUD panels */
+.hud-panel {
+  background-color: rgba(15, 21, 32, 0.88);
+  border-top: 2px solid rgba(245, 158, 11, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0px;
+}
+
+.hud-panel:not(.sim-btn):not(.hud-modal) {
+  border-left: none;
+  border-right: none;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+
+/* Larger modal/drawer acute diagonal blade corners with crisp clearance */
+.hud-modal {
+  border-left: none;
+  border-right: none;
+  border-top: 2px solid rgba(245, 158, 11, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  clip-path: polygon(26px 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+}
+
+/* Acute slanted (76°) buttons with all 4 borders crisp & intact */
+.sim-btn {
+  transform: skewX(-14deg);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.sim-btn > * {
+  transform: skewX(14deg);
+}
+
+.sim-btn:active:not(:disabled) {
+  transform: skewX(-14deg) scale(0.95);
+}
+
+.acute-bar {
+  transform: skewX(-24deg);
+}
+
+.acute-pedal {
+  transform: skewX(-10deg);
+}
+
+.acute-pedal:active {
+  transform: skewX(-10deg) scale(0.95);
+}
+
+.sim-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 0px;
+  background: rgba(255, 255, 255, 0.16);
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  outline: none;
+}
+
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 18px;
+  border-radius: 0px;
+  background: #f59e0b;
+  border: 2px solid #0f172a;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  cursor: pointer;
+}
+
+.sim-slider::-moz-range-thumb {
+  width: 20px;
+  height: 18px;
+  border-radius: 0px;
+  background: #f59e0b;
+  border: 2px solid #0f172a;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-btn {
+    transition: background-color 120ms ease;
+  }
+  .sim-btn:active:not(:disabled) {
+    transform: skewX(-14deg);
+  }
+}
